@@ -1,61 +1,14 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-
-:root {
-  --sk-bg: #F6F6F3;
-  --sk-surface: #FFFFFF;
-  --sk-surface-muted: #EFECE6;
-  --sk-border: #E0DDD4;
-  --sk-border-strong: #C9C4B8;
-  --sk-ink: #15221E;
-  --sk-muted: #5B6661;
-  --sk-accent: #176B5E;
-  --sk-accent-hover: #12564B;
-  --sk-accent-soft: #E5F1EE;
-  --sk-accent-ink: #FFFFFF;
-}
-
-:root[data-accent="vermillon"] {
-  --sk-accent: #D94E28;
-  --sk-accent-hover: #BA3E1C;
-  --sk-accent-soft: #FBEAE4;
-  --sk-accent-ink: #FFFFFF;
-}
-
-.dark {
-  --sk-bg: #121514;
-  --sk-surface: #1A1E1D;
-  --sk-surface-muted: #222726;
-  --sk-border: #2A312F;
-  --sk-border-strong: #3B4441;
-  --sk-ink: #F1F3F2;
-  --sk-muted: #95A19C;
-  --sk-accent: #36A694;
-  --sk-accent-hover: #2C8E7E;
-  --sk-accent-soft: #1B312D;
-  --sk-accent-ink: #0E1513;
-}
-
-.dark[data-accent="vermillon"] {
-  --sk-accent: #E86541;
-  --sk-accent-hover: #D94E28;
-  --sk-accent-soft: #331F19;
-  --sk-accent-ink: #121514;
-}
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: var(--sk-bg);
-    color: var(--sk-ink);
-  }
-
-  .dark body {
-    letter-spacing: 0.008em;
-  }
-
-  .font-display {
-    font-family: 'Fraunces', Georgia, serif;
+    background-color: #FAF9F5;
+    color: #111111;
   }
 
   .font-mono-tabular {
@@ -68,13 +21,9 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--sk-accent);
+    outline: 3px solid #FF6B35;
     outline-offset: 2px;
   }
-}
-
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
