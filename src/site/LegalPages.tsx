@@ -1,0 +1,347 @@
+import { useState } from 'react';
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  FileText,
+  Mail,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
+import type { SiteRoute } from './seo';
+
+interface LegalPagesProps {
+  activePage: 'confidentialite' | 'cgu' | 'mentions';
+  onNavigate: (route: SiteRoute) => void;
+}
+
+const CONTACT_EMAIL = 'contact@kamiwald.fr';
+
+export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-white text-sm font-bold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 transition-transform cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Retour à l’accueil</span>
+        </button>
+
+        {/* Sub-navigation between the 3 legal pages */}
+        <nav
+          aria-label="Pages légales et informations"
+          className="flex flex-wrap items-center gap-2"
+        >
+          {(
+            [
+              { id: 'confidentialite', label: 'Confidentialité', icon: ShieldCheck },
+              { id: 'cgu', label: 'CGU', icon: FileText },
+              { id: 'mentions', label: 'Mentions légales & Contact', icon: Scale },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => {
+            const active = activePage === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onNavigate(id)}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border-2 border-[#111111] text-xs font-extrabold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#D4F755] text-[#111111] shadow-[3px_3px_0_#111111]'
+                    : 'bg-white text-[#27272A] hover:bg-[#FAF9F5]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* POLITIQUE DE CONFIDENTIALITÉ */}
+      {activePage === 'confidentialite' && (
+        <article
+          aria-labelledby="legal-privacy-title"
+          className="rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-10 shadow-[6px_6px_0_#111111] space-y-6"
+        >
+          <header className="space-y-2 border-b-2 border-[#111111] pb-5">
+            <p
+              className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]"
+              style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+            >
+              Zéro collecte · Site Kami Wald &amp; Application Skouar
+            </p>
+            <h1
+              id="legal-privacy-title"
+              className="text-3xl sm:text-4xl font-black text-[#111111]"
+              style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
+            >
+              Politique de confidentialité
+            </h1>
+            <p className="text-sm text-[#3F3F46]">
+              Dernière mise à jour : {new Date().getFullYear()} — Éditée par Kami Wald.
+            </p>
+          </header>
+
+          <div className="space-y-6 text-sm sm:text-base text-[#27272A] leading-relaxed">
+            <section className="rounded-2xl border-2 border-[#111111] bg-[#D4F755] p-5 space-y-1.5">
+              <h2 className="text-base font-extrabold text-[#111111]">En résumé</h2>
+              <p className="text-sm text-[#18181B]">
+                Ni le site vitrine <strong>Kami Wald</strong>, ni la suite <strong>Skouar</strong>{' '}
+                ne collectent, ne transmettent ou ne revendent vos données personnelles. Aucun
+                compte utilisateur, aucune publicité, aucun cookie publicitaire et aucun traceur
+                analytique.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                1. Site vitrine Kami Wald
+              </h2>
+              <p>
+                Ce site est purement informatif. Il ne dépose aucun cookie publicitaire, n’utilise
+                aucun outil de mesure d’audience tiers et ne demande aucune création de compte. Si
+                vous écrivez à <strong>{CONTACT_EMAIL}</strong>, votre adresse e-mail sert
+                uniquement à vous répondre et n’est jamais partagée ni utilisée à des fins
+                commerciales.
+              </p>
+            </section>
+
+            <section className="space-y-2" id="skouar-confidentialite">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                2. Application Skouar (Windows &amp; Android / Google Play)
+              </h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  <strong>Stockage 100 % local :</strong> toutes vos notes, documents, suivis
+                  personnels, budgets, recettes ou données de santé saisis dans Skouar restent
+                  strictement enregistrés sur votre appareil (stockage local de l’appareil).
+                </li>
+                <li>
+                  <strong>Aucune transmission serveur :</strong> Skouar fonctionne totalement hors
+                  ligne et n’envoie aucune donnée personnelle ni télémétrie vers des serveurs
+                  externes.
+                </li>
+                <li>
+                  <strong>Sauvegardes et suppression :</strong> vous gardez le contrôle absolu de
+                  vos fichiers grâce à l’export/import manuel de sauvegarde et à la suppression
+                  directe depuis l’application ou les paramètres de votre appareil.
+                </li>
+              </ul>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                3. Dons libres &amp; liens externes
+              </h2>
+              <p>
+                Si vous choisissez librement de soutenir la développeuse via une plateforme de don
+                externe (par exemple Ko-fi, Liberapay ou PayPal), le traitement du paiement relève
+                exclusivement de la politique de confidentialité de cette plateforme.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">4. Vos droits &amp; contact</h2>
+              <p>
+                Pour toute question relative à la confidentialité (RGPD) ou à la politique de
+                l’application Skouar sur Google Play, contactez Kami Wald à l’adresse{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-bold text-[#111111] underline decoration-[#FF6B35] decoration-2 underline-offset-2"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            </section>
+          </div>
+        </article>
+      )}
+
+      {/* CONDITIONS GÉNÉRALES D'UTILISATION */}
+      {activePage === 'cgu' && (
+        <article
+          aria-labelledby="legal-cgu-title"
+          className="rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-10 shadow-[6px_6px_0_#111111] space-y-6"
+        >
+          <header className="space-y-2 border-b-2 border-[#111111] pb-5">
+            <p
+              className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]"
+              style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+            >
+              Conditions d’usage · Logiciels &amp; créations Kami Wald
+            </p>
+            <h1
+              id="legal-cgu-title"
+              className="text-3xl sm:text-4xl font-black text-[#111111]"
+              style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
+            >
+              Conditions générales d’utilisation (CGU)
+            </h1>
+          </header>
+
+          <div className="space-y-6 text-sm sm:text-base text-[#27272A] leading-relaxed">
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">1. Accès gratuit</h2>
+              <p>
+                Le site vitrine Kami Wald et les applications présentées (dont la suite Skouar) sont
+                mis à disposition gratuitement, sans publicité et sans création de compte. Les dons
+                éventuels sont strictement volontaires et n’ouvrent droit à aucune obligation
+                commerciale ou prestation sur mesure.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                2. Responsabilité &amp; sauvegardes locales
+              </h2>
+              <p>
+                Les logiciels sont fournis « en l’état », avec le plus grand soin mais sans garantie
+                absolue d’absence d’anomalie. Pour les outils fonctionnant en local comme Skouar,
+                l’utilisateur reste seul responsable de la sauvegarde régulière de ses données
+                (export manuel avant réinstallation, changement d’appareil ou nettoyage du système).
+              </p>
+            </section>
+
+            <section className="rounded-2xl border-2 border-[#111111] bg-[#FFD43B] p-5 space-y-2">
+              <h2 className="text-base font-extrabold text-[#111111]">
+                3. Précautions spécifiques à Skouar (Santé &amp; Coffre-fort)
+              </h2>
+              <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#18181B]">
+                <li>
+                  <strong>Module Santé (Racine) :</strong> outil strictement personnel de prise de
+                  notes et de mémo. Il ne constitue ni un dispositif médical, ni un avis médical, ni
+                  un système de rappel ou d’alarme de prise de médicaments. En cas d’urgence,
+                  contactez immédiatement le 15, le 112 ou un professionnel de santé.
+                </li>
+                <li>
+                  <strong>Coffre-fort (Suricate) :</strong> conservez toujours une copie de secours
+                  en lieu sûr de vos identifiants critiques et de votre mot de passe maître, car
+                  aucun serveur distant ne peut les récupérer à votre place.
+                </li>
+              </ul>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                4. Propriété intellectuelle
+              </h2>
+              <p>
+                L’ensemble des créations, interfaces, textes, logos, illustrations, noms de projets
+                (Kami Wald, Skouar, Lugdunum — Les échos de Lyon) et codes sources sont protégés par
+                le droit d’auteur. <strong>© Kami Wald — Tous droits réservés.</strong> Toute
+                reproduction, redistribution commerciale ou réutilisation sans autorisation écrite
+                préalable est interdite.
+              </p>
+            </section>
+          </div>
+        </article>
+      )}
+
+      {/* MENTIONS LÉGALES & CONTACT */}
+      {activePage === 'mentions' && (
+        <article
+          aria-labelledby="legal-mentions-title"
+          className="rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-10 shadow-[6px_6px_0_#111111] space-y-6"
+        >
+          <header className="space-y-2 border-b-2 border-[#111111] pb-5">
+            <p
+              className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]"
+              style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+            >
+              Informations légales &amp; Contact
+            </p>
+            <h1
+              id="legal-mentions-title"
+              className="text-3xl sm:text-4xl font-black text-[#111111]"
+              style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
+            >
+              Mentions légales &amp; Contact
+            </h1>
+          </header>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl border-2 border-[#111111] bg-[#FAF9F5] p-5 space-y-2">
+              <h2 className="text-base font-extrabold text-[#111111]">Éditrice du site</h2>
+              <p className="text-sm text-[#27272A] leading-relaxed">
+                <strong>Kami Wald</strong> — Développeuse indépendante (création de logiciels,
+                d’applications et de jeux indépendants).
+              </p>
+              <p className="text-xs font-bold text-[#52525B]">
+                © {new Date().getFullYear()} Kami Wald — Tous droits réservés.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#111111] bg-[#D4F755] p-5 space-y-3">
+              <h2 className="text-base font-extrabold text-[#111111]">Contacter Kami Wald</h2>
+              <p className="text-sm text-[#18181B]">
+                Une question, un bug à signaler ou un petit mot sympa ?
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-2 border-[#111111] bg-[#111111] text-xs font-extrabold text-[#FAF9F5] hover:bg-[#27272A] transition-colors"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyEmail()}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border-2 border-[#111111] bg-white text-xs font-extrabold text-[#111111] hover:bg-[#FAF9F5] transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                      <span>Copié !</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copier l’adresse</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section className="space-y-2 text-sm sm:text-base text-[#27272A] leading-relaxed">
+            <h2 className="text-lg font-extrabold text-[#111111]">Hébergement</h2>
+            <p>
+              Ce site vitrine est destiné à être hébergé via <strong>GitHub Pages</strong> (GitHub,
+              Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).
+            </p>
+          </section>
+
+          <section className="space-y-2 text-sm sm:text-base text-[#27272A] leading-relaxed">
+            <h2 className="text-lg font-extrabold text-[#111111]">Propriété intellectuelle</h2>
+            <p>
+              Tous les contenus présents sur ce site (textes, charte graphique, logos, illustrations
+              et logiciels associés) sont la propriété exclusive de <strong>Kami Wald</strong>, sauf
+              mention contraire explicite. Tous droits réservés.
+            </p>
+          </section>
+        </article>
+      )}
+    </div>
+  );
+}

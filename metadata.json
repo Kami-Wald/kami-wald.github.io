@@ -1,0 +1,6 @@
+{
+  "name": "Skouar",
+  "description": "Suite personnelle locale-first réunissant quinze applications de productivité, création et suivi quotidien sous un lanceur et une coque commune.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
