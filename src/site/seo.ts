@@ -2,8 +2,11 @@
 
 export type SiteRoute =
   | 'home'
+  | 'waldy'
+  | 'k1-studio'
   | 'skouar'
   | 'lugdunum'
+  | 'arvor'
   | 'confidentialite'
   | 'cgu'
   | 'mentions';
@@ -18,7 +21,19 @@ const SEO_MAP: Record<SiteRoute, SeoMeta> = {
   home: {
     title: 'Kami Wald — Applis indépendantes, gratuites et sans pub',
     description:
-      'Découvrez les créations indépendantes de Kami Wald : Skouar, suite complète d’outils du quotidien hors ligne, et Lugdunum — Les échos de Lyon. 100 % gratuit, sans pub et sans traceur.',
+      'Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), K1 Studio (looper musical), Skouar (suite hors ligne), Lugdunum et Arvor : L’Archipel des Granits. 100 % gratuit, sans pub et sans traceur.',
+  },
+  waldy: {
+    title: 'WaldyBox (waldybox.fr) par Kami Wald — Outils gratuits, trouvailles et jeux',
+    description:
+      'Des outils gratuits, des trouvailles originales et des jeux ! Découvrez WaldyBox (waldybox.fr), le répertoire indépendant en français créé par Kami Wald, 100 % gratuit et sans pub.',
+    canonicalHash: '#waldybox',
+  },
+  'k1-studio': {
+    title: 'K1 Studio : Le looper créatif par Kami Wald — Studio musical 100 % hors ligne',
+    description:
+      'Un studio musical tout-en-un, accessible dès le début grâce au mode sans fausse note et complet pour les musiciens confirmés : looper 5 pistes, instruments, console d’effets et export WAV / MP3.',
+    canonicalHash: '#k1-studio',
   },
   skouar: {
     title: 'Skouar par Kami Wald — Suite d’outils du quotidien hors ligne',
@@ -32,22 +47,28 @@ const SEO_MAP: Record<SiteRoute, SeoMeta> = {
       'Un jeu d’aventure et d’enquête en pixel-art où les rues de Lyon s’ouvrent sur leur passé : explorez la ville avec votre compagnon animal et réveillez les souvenirs oubliés.',
     canonicalHash: '#lugdunum',
   },
-  confidentialite: {
-    title: 'Politique de confidentialité — Kami Wald & Skouar',
+  arvor: {
+    title: 'Arvor : L’Archipel des Granits | Jeu d’exploration 3D par Kami Wald',
     description:
-      'Politique de confidentialité zéro collecte de données du site Kami Wald et de la suite Skouar : aucun compte, aucun traceur, aucune publicité.',
+      'Un jeu d’exploration 3D en monde ouvert, sans combat, dans une Bretagne insulaire douce et lumineuse des années 80–90. En cours de création par Kami Wald (100 % gratuit et sans pub).',
+    canonicalHash: '#arvor',
+  },
+  confidentialite: {
+    title: 'Politique de confidentialité — Kami Wald, K1 Studio & Skouar',
+    description:
+      'Politique de confidentialité zéro collecte de données du site Kami Wald, de K1 Studio et de la suite Skouar : aucun compte, aucun traceur, aucune publicité.',
     canonicalHash: '#confidentialite',
   },
   cgu: {
     title: 'Conditions générales d’utilisation — Kami Wald',
     description:
-      'Conditions générales d’utilisation des applications gratuites de Kami Wald, y compris les précautions d’usage de Skouar.',
+      'Conditions générales d’utilisation des applications gratuites de Kami Wald (K1 Studio, Skouar et autres créations).',
     canonicalHash: '#cgu',
   },
   mentions: {
     title: 'Mentions légales & Contact — Kami Wald',
     description:
-      'Mentions légales, propriété intellectuelle et contact de Kami Wald, développeuse indépendante (contact@kamiwald.fr).',
+      'Mentions légales, propriété intellectuelle et contact de Kami Wald, créatrice indépendante (contact@kamiwald.fr).',
     canonicalHash: '#mentions',
   },
 };
@@ -110,7 +131,7 @@ export function applySiteSeo(route: SiteRoute) {
         author: {
           '@type': 'Person',
           name: 'Kami Wald',
-          jobTitle: 'Développeuse indépendante',
+          jobTitle: 'Créatrice indépendante',
           email: 'mailto:contact@kamiwald.fr',
         },
       },
@@ -142,6 +163,54 @@ export function applySiteSeo(route: SiteRoute) {
         author: {
           '@type': 'Person',
           name: 'Kami Wald',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        name: 'WaldyBox (waldybox.fr)',
+        url: 'https://waldybox.fr/',
+        inLanguage: 'fr-FR',
+        description:
+          'Des outils gratuits, des trouvailles originales et des jeux ! Une sélection indépendante en français par Kami Wald.',
+        author: {
+          '@type': 'Person',
+          name: 'Kami Wald',
+        },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'K1 Studio : Le looper créatif',
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'Windows, Linux, Android',
+        inLanguage: 'fr-FR',
+        description:
+          'Studio musical tout-en-un 100 % hors ligne avec looper 5 pistes, mode sans fausse note, instruments variés, console de mixage, platine DJ et export WAV / MP3.',
+        author: {
+          '@type': 'Person',
+          name: 'Kami Wald',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
+        },
+      },
+      {
+        '@type': 'VideoGame',
+        name: 'Arvor : L’Archipel des Granits',
+        genre: ['Exploration 3D', 'Monde ouvert', 'Sans combat'],
+        gamePlatform: 'Android',
+        inLanguage: 'fr-FR',
+        description:
+          'Un jeu d’exploration 3D en monde ouvert, sans combat, dans une Bretagne insulaire douce et lumineuse des années 80–90.',
+        author: {
+          '@type': 'Person',
+          name: 'Kami Wald',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
         },
       },
     ],

@@ -86,7 +86,7 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]"
               style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
             >
-              Zéro collecte · Site Kami Wald &amp; Application Skouar
+              Zéro collecte · Site Kami Wald, K1 Studio &amp; Skouar
             </p>
             <h1
               id="legal-privacy-title"
@@ -104,10 +104,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             <section className="rounded-2xl border-2 border-[#111111] bg-[#D4F755] p-5 space-y-1.5">
               <h2 className="text-base font-extrabold text-[#111111]">En résumé</h2>
               <p className="text-sm text-[#18181B]">
-                Ni le site vitrine <strong>Kami Wald</strong>, ni la suite <strong>Skouar</strong>{' '}
-                ne collectent, ne transmettent ou ne revendent vos données personnelles. Aucun
-                compte utilisateur, aucune publicité, aucun cookie publicitaire et aucun traceur
-                analytique.
+                Ni le site vitrine <strong>Kami Wald</strong>, ni <strong>K1 Studio</strong>, ni la
+                suite <strong>Skouar</strong> ne collectent, ne transmettent ou ne revendent vos
+                données personnelles. Aucun compte utilisateur, aucune publicité, aucun cookie
+                publicitaire et aucun traceur analytique.
               </p>
             </section>
 
@@ -124,9 +124,32 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               </p>
             </section>
 
+            <section className="space-y-2" id="k1-confidentialite">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                2. Application K1 Studio : Le looper créatif (Windows, Linux &amp; Android)
+              </h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  <strong>Stockage 100 % local :</strong> tous vos projets musicaux, boucles audio,
+                  réglages de mixage et fichiers <code>.kami</code> restent enregistrés uniquement
+                  sur votre appareil.
+                </li>
+                <li>
+                  <strong>Micro &amp; contrôleurs MIDI en local :</strong> l’accès au microphone (si
+                  vous choisissez d’enregistrer votre voix ou un son) et aux claviers/pads MIDI USB
+                  est traité exclusivement en temps réel sur votre appareil, sans jamais envoyer le
+                  moindre flux audio vers un serveur externe.
+                </li>
+                <li>
+                  <strong>Zéro collecte &amp; contrôle total :</strong> aucune télémétrie, aucun
+                  compte requis. Vous exportez ou supprimez vos projets librement à tout moment.
+                </li>
+              </ul>
+            </section>
+
             <section className="space-y-2" id="skouar-confidentialite">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                2. Application Skouar (Windows &amp; Android / Google Play)
+                3. Application Skouar (Windows &amp; Android / Google Play)
               </h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
@@ -149,20 +172,20 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
 
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                3. Dons libres &amp; liens externes
+                4. Dons libres &amp; liens externes
               </h2>
               <p>
-                Si vous choisissez librement de soutenir la développeuse via une plateforme de don
+                Si vous choisissez librement de soutenir la créatrice via une plateforme de don
                 externe (par exemple Ko-fi, Liberapay ou PayPal), le traitement du paiement relève
                 exclusivement de la politique de confidentialité de cette plateforme.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-extrabold text-[#111111]">4. Vos droits &amp; contact</h2>
+              <h2 className="text-lg font-extrabold text-[#111111]">5. Vos droits &amp; contact</h2>
               <p>
-                Pour toute question relative à la confidentialité (RGPD) ou à la politique de
-                l’application Skouar sur Google Play, contactez Kami Wald à l’adresse{' '}
+                Pour toute question relative à la confidentialité (RGPD) ou aux applications K1
+                Studio et Skouar, contactez Kami Wald à l’adresse{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-bold text-[#111111] underline decoration-[#FF6B35] decoration-2 underline-offset-2"
@@ -202,10 +225,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">1. Accès gratuit</h2>
               <p>
-                Le site vitrine Kami Wald et les applications présentées (dont la suite Skouar) sont
-                mis à disposition gratuitement, sans publicité et sans création de compte. Les dons
-                éventuels sont strictement volontaires et n’ouvrent droit à aucune obligation
-                commerciale ou prestation sur mesure.
+                Le site vitrine Kami Wald et les applications présentées (dont K1 Studio et la suite
+                Skouar) sont mis à disposition gratuitement, sans publicité et sans création de
+                compte. Les dons éventuels sont strictement volontaires et n’ouvrent droit à aucune
+                obligation commerciale ou prestation sur mesure.
               </p>
             </section>
 
@@ -215,9 +238,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               </h2>
               <p>
                 Les logiciels sont fournis « en l’état », avec le plus grand soin mais sans garantie
-                absolue d’absence d’anomalie. Pour les outils fonctionnant en local comme Skouar,
-                l’utilisateur reste seul responsable de la sauvegarde régulière de ses données
-                (export manuel avant réinstallation, changement d’appareil ou nettoyage du système).
+                absolue d’absence d’anomalie. Pour les outils fonctionnant en local comme K1 Studio
+                (projets et fichiers <code>.kami</code>) ou Skouar, l’utilisateur reste seul
+                responsable de la sauvegarde régulière de ses données (export manuel avant
+                réinstallation, changement d’appareil ou nettoyage du système).
               </p>
             </section>
 
@@ -242,14 +266,16 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
 
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                4. Propriété intellectuelle
+                4. Propriété intellectuelle &amp; créations musicales
               </h2>
               <p>
                 L’ensemble des créations, interfaces, textes, logos, illustrations, noms de projets
-                (Kami Wald, Skouar, Lugdunum — Les échos de Lyon) et codes sources sont protégés par
-                le droit d’auteur. <strong>© Kami Wald — Tous droits réservés.</strong> Toute
-                reproduction, redistribution commerciale ou réutilisation sans autorisation écrite
-                préalable est interdite.
+                (Kami Wald, WaldyBox, K1 Studio, Skouar, Lugdunum — Les échos de Lyon, Arvor :
+                L’Archipel des Granits) et codes sources sont protégés par le droit d’auteur.{' '}
+                <strong>© Kami Wald — Tous droits réservés.</strong> Toute reproduction,
+                redistribution commerciale ou réutilisation sans autorisation écrite préalable est
+                interdite. En revanche, les morceaux et enregistrements audio que vous composez dans
+                K1 Studio vous appartiennent entièrement.
               </p>
             </section>
           </div>
@@ -282,7 +308,7 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             <div className="rounded-2xl border-2 border-[#111111] bg-[#FAF9F5] p-5 space-y-2">
               <h2 className="text-base font-extrabold text-[#111111]">Éditrice du site</h2>
               <p className="text-sm text-[#27272A] leading-relaxed">
-                <strong>Kami Wald</strong> — Développeuse indépendante (création de logiciels,
+                <strong>Kami Wald</strong> — Créatrice indépendante (conception de logiciels,
                 d’applications et de jeux indépendants).
               </p>
               <p className="text-xs font-bold text-[#52525B]">

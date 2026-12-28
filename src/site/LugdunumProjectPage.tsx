@@ -14,14 +14,24 @@ export function LugdunumProjectPage({
 }: LugdunumProjectPageProps) {
   return (
     <div className="space-y-10 sm:space-y-12">
-      <nav aria-label="Fil d’Ariane">
+      {/* Top Action Row: Back + Don libre */}
+      <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onNavigate('home')}
           className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-white text-sm font-bold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Retour à l’accueil Kami Wald</span>
+          <span>Retour à l’accueil</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onJumpToSupport}
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-[#FFD43B] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+        >
+          <Heart className="w-4 h-4 text-[#FF6B35] fill-[#FF6B35]" aria-hidden="true" />
+          <span>Don libre</span>
         </button>
       </nav>
 
@@ -145,7 +155,7 @@ export function LugdunumProjectPage({
           className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl border-2 border-[#111111] bg-[#111111] text-sm font-extrabold text-[#FAF9F5] hover:bg-[#27272A] transition-colors cursor-pointer shrink-0"
         >
           <Heart className="w-4 h-4 text-[#FF6B35]" aria-hidden="true" />
-          <span>Soutenir la développeuse</span>
+          <span>Soutenir la créatrice</span>
         </button>
       </section>
     </div>
