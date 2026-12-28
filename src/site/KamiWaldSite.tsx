@@ -10,11 +10,13 @@ import {
   Heart,
   Mail,
   Menu,
+  PawPrint,
   ShieldCheck,
   Sparkles,
   WifiOff,
   X,
 } from 'lucide-react';
+import { AgoutiProjectPage } from './AgoutiProjectPage';
 import { ArvorProjectPage } from './ArvorProjectPage';
 import { K1StudioProjectPage } from './K1StudioProjectPage';
 import {
@@ -42,6 +44,7 @@ const DONATION_TIERS = [
 function parseRouteFromHash(): SiteRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
   if (hash === 'waldy' || hash === 'waldybox') return 'waldy';
+  if (hash === 'agouti') return 'agouti';
   if (hash === 'k1-studio' || hash === 'k1studio' || hash === 'k1') return 'k1-studio';
   if (hash === 'skouar') return 'skouar';
   if (hash === 'lugdunum') return 'lugdunum';
@@ -141,11 +144,12 @@ export function KamiWaldSite() {
           </button>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-1.5">
+          <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-1">
             {(
               [
                 { id: 'home', label: 'Accueil' },
                 { id: 'waldy', label: 'WaldyBox' },
+                { id: 'agouti', label: 'Agouti' },
                 { id: 'k1-studio', label: 'K1 Studio' },
                 { id: 'lugdunum', label: 'Lugdunum' },
                 { id: 'arvor', label: 'Arvor' },
@@ -159,7 +163,7 @@ export function KamiWaldSite() {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => navigate(item.id)}
-                  className={`min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all cursor-pointer border-2 ${
+                  className={`min-h-[42px] px-3 py-2 rounded-xl text-sm font-extrabold transition-all cursor-pointer border-2 whitespace-nowrap ${
                     active
                       ? 'border-[#111111] bg-[#D4F755] text-[#111111] shadow-[2px_2px_0_#111111]'
                       : 'border-transparent text-[#27272A] hover:border-[#111111] hover:bg-white'
@@ -199,10 +203,11 @@ export function KamiWaldSite() {
               [
                 { id: 'home', label: 'Accueil' },
                 { id: 'waldy', label: 'WaldyBox — waldybox.fr (En ligne)' },
+                { id: 'agouti', label: 'Agouti — Carnet de mes compagnons' },
                 { id: 'k1-studio', label: 'K1 Studio : Le looper créatif' },
                 { id: 'lugdunum', label: 'Lugdunum — Les échos de Lyon' },
                 { id: 'arvor', label: 'Arvor : L’Archipel des Granits' },
-                { id: 'skouar', label: 'Skouar (Suite hors ligne)' },
+                { id: 'skouar', label: 'Skouar (En développement)' },
                 { id: 'confidentialite', label: 'Politique de confidentialité' },
                 { id: 'mentions', label: 'Mentions légales & Contact' },
               ] as const
@@ -433,7 +438,70 @@ export function KamiWaldSite() {
                   </div>
                 </article>
 
-                {/* TILE 2: K1 STUDIO : LE LOOPER CRÉATIF (Right after WaldyBox!) */}
+                {/* TILE 2: AGOUTI — CARNET DE MES COMPAGNONS (Right after WaldyBox!) */}
+                <article className="lg:col-span-12 rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#111111] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                  {/* Agouti Photo */}
+                  <div className="lg:col-span-5 rounded-2xl border-2 border-[#111111] overflow-hidden aspect-[16/9] bg-[#F7F3EA] shadow-[3px_3px_0_#111111]">
+                    <img
+                      src={`${import.meta.env.BASE_URL}assets/aistudio/agouti_app_84227822.jpg`}
+                      alt="Aperçu de l’application Agouti montrant le suivi de Mochi le lapin bélier, Luna le chat et Pistache la tortue d’Hermann"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Agouti Copy & Page CTA */}
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#FFD43B] px-2.5 py-1 text-[11px] font-extrabold text-[#111111]"
+                        style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+                      >
+                        <PawPrint className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>02 · EN FINALISATION · CARNET ANIMAUX</span>
+                      </span>
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#D4F755] px-2.5 py-1 text-[11px] font-extrabold text-[#111111]"
+                        style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+                      >
+                        <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>100 % HORS LIGNE</span>
+                      </span>
+                    </div>
+
+                    <h3
+                      className="text-3xl sm:text-4xl font-black text-[#111111] leading-tight"
+                      style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
+                    >
+                      Agouti : <span className="text-[#FF6B35]">Carnet de mes compagnons</span>
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#27272A] leading-relaxed">
+                      Le suivi quotidien, médical et d’urgence pour chiens, chats et NAC (lapins,
+                      rongeurs, oiseaux, tortues, reptiles, chevaux…) : courbes de poids, mode
+                      Consultation vétérinaire, fiches de garde, budget et PDF prêts à imprimer —
+                      100 % hors ligne et gratuit.
+                    </p>
+
+                    <p className="text-xs font-bold text-[#52525B]">
+                      Windows, Linux &amp; Android · Bientôt téléchargeable
+                    </p>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => navigate('agouti')}
+                        className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl border-2 border-[#111111] bg-[#FAF9F5] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:bg-[#D4F755] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                      >
+                        <span>Voir la page Agouti</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                {/* TILE 3: K1 STUDIO : LE LOOPER CRÉATIF */}
                 <article className="lg:col-span-12 rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#111111] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   {/* K1 Studio Photo */}
                   <div className="lg:col-span-5 rounded-2xl border-2 border-[#111111] overflow-hidden aspect-[16/9] bg-[#111317] shadow-[3px_3px_0_#111111]">
@@ -454,7 +522,7 @@ export function KamiWaldSite() {
                         style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                       >
                         <Disc3 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>02 · EN FINALISATION · STUDIO MUSICAL</span>
+                        <span>03 · EN FINALISATION · STUDIO MUSICAL</span>
                       </span>
                       <span
                         className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#D4F755] px-2.5 py-1 text-[11px] font-extrabold text-[#111111]"
@@ -496,7 +564,7 @@ export function KamiWaldSite() {
                   </div>
                 </article>
 
-                {/* TILE 3: LUGDUNUM — LES ÉCHOS DE LYON */}
+                {/* TILE 4: LUGDUNUM — LES ÉCHOS DE LYON */}
                 <article className="lg:col-span-6 rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-7 shadow-[6px_6px_0_#111111] flex flex-col justify-between gap-5">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -505,7 +573,7 @@ export function KamiWaldSite() {
                         style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                       >
                         <Gamepad2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>03 · EN COURS · JEU PIXEL-ART</span>
+                        <span>04 · EN COURS · JEU PIXEL-ART</span>
                       </span>
                     </div>
 
@@ -545,7 +613,7 @@ export function KamiWaldSite() {
                   </div>
                 </article>
 
-                {/* TILE 4: ARVOR : L'ARCHIPEL DES GRANITS */}
+                {/* TILE 5: ARVOR : L'ARCHIPEL DES GRANITS */}
                 <article className="lg:col-span-6 rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-7 shadow-[6px_6px_0_#111111] flex flex-col justify-between gap-5">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -554,7 +622,7 @@ export function KamiWaldSite() {
                         style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                       >
                         <Gamepad2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>04 · EN COURS · EXPLORATION 3D</span>
+                        <span>05 · EN COURS · EXPLORATION 3D</span>
                       </span>
                     </div>
 
@@ -594,69 +662,61 @@ export function KamiWaldSite() {
                   </div>
                 </article>
 
-                {/* TILE 5: SKOUAR (Placed after Arvor) */}
-                <article className="lg:col-span-12 rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#111111] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                  {/* Visual Skouar Mosaic */}
-                  <div className="lg:col-span-5 rounded-2xl border-2 border-[#111111] bg-[#FAF9F5] p-5 space-y-3">
-                    <div className="grid grid-cols-4 gap-2.5">
-                      {previewSkouarApps.map((app) => {
+                {/* TILE 6: SKOUAR (Compact, understated secondary card — no longer spotlighted) */}
+                <article className="lg:col-span-12 rounded-2xl border-[2.5px] border-[#111111] bg-[#FAF9F5] p-5 sm:p-6 shadow-[4px_4px_0_#111111] flex flex-col md:flex-row md:items-center justify-between gap-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
+                    <div className="grid grid-cols-4 gap-1.5 shrink-0 w-fit" aria-hidden="true">
+                      {previewSkouarApps.slice(0, 4).map((app) => {
                         const Icon = app.icon;
                         return (
                           <div
                             key={app.id}
-                            title={app.name}
-                            className="aspect-square rounded-xl border-2 border-[#111111] flex items-center justify-center text-white shadow-[2px_2px_0_#111111]"
+                            className="w-9 h-9 rounded-lg border-2 border-[#111111] flex items-center justify-center text-white"
                             style={{ backgroundColor: app.accent }}
-                            aria-hidden="true"
                           >
-                            <Icon className="w-5 h-5" />
+                            <Icon className="w-4 h-4" />
                           </div>
                         );
                       })}
                     </div>
-                    <p className="text-xs font-bold text-[#52525B]">
-                      Windows &amp; Android · Bientôt téléchargeable
-                    </p>
-                  </div>
 
-                  {/* Skouar Copy & CTA */}
-                  <div className="lg:col-span-7 space-y-4">
-                    <span
-                      className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#D4F755] px-2.5 py-1 text-[11px] font-extrabold text-[#111111]"
-                      style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-                    >
-                      <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>05 · 100 % HORS LIGNE · EN DÉVELOPPEMENT</span>
-                    </span>
-
-                    <h3
-                      className="text-3xl sm:text-4xl font-black text-[#111111] leading-tight"
-                      style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
-                    >
-                      Skouar<span className="text-[#FF6B35]">.</span>
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-[#27272A] leading-relaxed">
-                      Une suite personnelle complète qui réunit écriture, organisation, création,
-                      budget, cuisine, santé et utilitaires pratiques dans un seul logiciel fluide —
-                      totalement utilisable hors ligne et sans jamais envoyer vos données dans le
-                      cloud.
-                    </p>
-
-                    <div className="pt-1">
-                      <button
-                        type="button"
-                        onClick={() => navigate('skouar')}
-                        className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl border-2 border-[#111111] bg-[#FAF9F5] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:bg-[#D4F755] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                    <div className="space-y-1 min-w-0">
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-md border-[1.5px] border-[#111111] bg-white px-2 py-0.5 text-[10.5px] font-extrabold text-[#3F3F46]"
+                        style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                       >
-                        <span>Voir la page Skouar</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                        <WifiOff className="w-3 h-3" aria-hidden="true" />
+                        <span>06 · EN DÉVELOPPEMENT · PROJET AU LONG COURS</span>
+                      </span>
+
+                      <h3
+                        className="text-xl sm:text-2xl font-black text-[#111111] leading-tight"
+                        style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
+                      >
+                        Skouar<span className="text-[#FF6B35]">.</span>{' '}
+                        <span className="text-sm sm:text-base font-bold text-[#52525B]">
+                          — Suite d’outils personnels hors ligne
+                        </span>
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#3F3F46] leading-relaxed max-w-2xl">
+                        Écriture, organisation, budget, cuisine et utilitaires réunis dans un seul
+                        logiciel local, toujours en cours de construction en arrière-plan.
+                      </p>
                     </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate('skouar')}
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-2 border-[#111111] bg-white text-xs sm:text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:bg-[#D4F755] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shrink-0"
+                  >
+                    <span>Voir la fiche Skouar</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </article>
 
-                {/* TILE 6: UPCOMING APPS (Full-width balanced lilac banner!) */}
+                {/* TILE 7: UPCOMING APPS (Full-width balanced lilac banner!) */}
                 <article className="lg:col-span-12 rounded-3xl border-[3px] border-[#111111] bg-[#C4B5FD] p-6 sm:p-7 shadow-[6px_6px_0_#111111] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-start gap-5">
                     <div
@@ -672,7 +732,7 @@ export function KamiWaldSite() {
                         className="inline-block rounded-lg border-2 border-[#111111] bg-white px-2.5 py-1 text-[11px] font-extrabold text-[#111111]"
                         style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                       >
-                        06 · DANS LES CARTONS
+                        07 · DANS LES CARTONS
                       </span>
 
                       <h3
@@ -736,7 +796,7 @@ export function KamiWaldSite() {
 
                   <p className="text-sm sm:text-base text-[#18181B] leading-relaxed">
                     Toutes mes créations sont conçues de façon indépendante, gratuitement et sans
-                    publicité. Si WaldyBox, K1 Studio, Skouar ou mes prochains projets vous rendent
+                    publicité. Si WaldyBox, Agouti, K1 Studio ou mes prochains projets vous rendent
                     service, un don libre m’aide à consacrer du temps aux mises à jour et aux
                     nouvelles idées.
                   </p>
@@ -864,6 +924,13 @@ export function KamiWaldSite() {
           />
         )}
 
+        {route === 'agouti' && (
+          <AgoutiProjectPage
+            onNavigate={navigate}
+            onJumpToSupport={jumpToSupport}
+          />
+        )}
+
         {route === 'k1-studio' && (
           <K1StudioProjectPage
             onNavigate={navigate}
@@ -951,8 +1018,8 @@ export function KamiWaldSite() {
             </p>
             <div className="space-y-1 sm:text-right">
               <p>
-                WaldyBox (waldybox.fr) · K1 Studio · Lugdunum — Les échos de Lyon · Arvor :
-                L’Archipel des Granits · Skouar (100 % hors ligne)
+                WaldyBox (waldybox.fr) · Agouti · K1 Studio · Lugdunum — Les échos de Lyon · Arvor :
+                L’Archipel des Granits · Skouar
               </p>
               <p className="font-medium text-[#3F3F46]">Site garanti sans cookie publicitaire.</p>
             </div>

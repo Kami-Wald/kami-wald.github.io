@@ -3,6 +3,7 @@
 export type SiteRoute =
   | 'home'
   | 'waldy'
+  | 'agouti'
   | 'k1-studio'
   | 'skouar'
   | 'lugdunum'
@@ -21,13 +22,19 @@ const SEO_MAP: Record<SiteRoute, SeoMeta> = {
   home: {
     title: 'Kami Wald — Applis indépendantes, gratuites et sans pub',
     description:
-      'Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), K1 Studio (looper musical), Skouar (suite hors ligne), Lugdunum et Arvor : L’Archipel des Granits. 100 % gratuit, sans pub et sans traceur.',
+      'Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Agouti (carnet animaux), K1 Studio (looper musical), Lugdunum et Arvor : L’Archipel des Granits. 100 % gratuit, sans pub et sans traceur.',
   },
   waldy: {
     title: 'WaldyBox (waldybox.fr) par Kami Wald — Outils gratuits, trouvailles et jeux',
     description:
       'Des outils gratuits, des trouvailles originales et des jeux ! Découvrez WaldyBox (waldybox.fr), le répertoire indépendant en français créé par Kami Wald, 100 % gratuit et sans pub.',
     canonicalHash: '#waldybox',
+  },
+  agouti: {
+    title: 'Agouti — Carnet de mes compagnons par Kami Wald (100 % hors ligne)',
+    description:
+      'Application gratuite et hors ligne dédiée au suivi quotidien, médical et d’urgence des chiens, chats et NAC (11 espèces), avec mode Consultation vétérinaire et fiches PDF prêtes à imprimer.',
+    canonicalHash: '#agouti',
   },
   'k1-studio': {
     title: 'K1 Studio : Le looper créatif par Kami Wald — Studio musical 100 % hors ligne',
@@ -54,15 +61,15 @@ const SEO_MAP: Record<SiteRoute, SeoMeta> = {
     canonicalHash: '#arvor',
   },
   confidentialite: {
-    title: 'Politique de confidentialité — Kami Wald, K1 Studio & Skouar',
+    title: 'Politique de confidentialité — Kami Wald, Agouti, K1 Studio & Skouar',
     description:
-      'Politique de confidentialité zéro collecte de données du site Kami Wald, de K1 Studio et de la suite Skouar : aucun compte, aucun traceur, aucune publicité.',
+      'Politique de confidentialité zéro collecte de données du site Kami Wald et des applications Agouti, K1 Studio et Skouar : aucun compte, aucun traceur, aucune publicité.',
     canonicalHash: '#confidentialite',
   },
   cgu: {
     title: 'Conditions générales d’utilisation — Kami Wald',
     description:
-      'Conditions générales d’utilisation des applications gratuites de Kami Wald (K1 Studio, Skouar et autres créations).',
+      'Conditions générales d’utilisation des applications gratuites de Kami Wald (Agouti, K1 Studio, Skouar et autres créations).',
     canonicalHash: '#cgu',
   },
   mentions: {
@@ -175,6 +182,24 @@ export function applySiteSeo(route: SiteRoute) {
         author: {
           '@type': 'Person',
           name: 'Kami Wald',
+        },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Agouti — Carnet de mes compagnons',
+        applicationCategory: 'LifestyleApplication',
+        operatingSystem: 'Windows, Linux, Android',
+        inLanguage: 'fr-FR',
+        description:
+          'Application 100 % gratuite et hors ligne dédiée au suivi quotidien, médical et d’urgence des chiens, chats et NAC (11 espèces), avec génération locale de fiches PDF.',
+        author: {
+          '@type': 'Person',
+          name: 'Kami Wald',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
         },
       },
       {

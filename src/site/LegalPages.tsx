@@ -86,7 +86,7 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               className="text-xs font-extrabold uppercase tracking-wider text-[#FF6B35]"
               style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
             >
-              Zéro collecte · Site Kami Wald, K1 Studio &amp; Skouar
+              Zéro collecte · Site Kami Wald, Agouti, K1 Studio &amp; Skouar
             </p>
             <h1
               id="legal-privacy-title"
@@ -104,10 +104,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             <section className="rounded-2xl border-2 border-[#111111] bg-[#D4F755] p-5 space-y-1.5">
               <h2 className="text-base font-extrabold text-[#111111]">En résumé</h2>
               <p className="text-sm text-[#18181B]">
-                Ni le site vitrine <strong>Kami Wald</strong>, ni <strong>K1 Studio</strong>, ni la
-                suite <strong>Skouar</strong> ne collectent, ne transmettent ou ne revendent vos
-                données personnelles. Aucun compte utilisateur, aucune publicité, aucun cookie
-                publicitaire et aucun traceur analytique.
+                Ni le site vitrine <strong>Kami Wald</strong>, ni <strong>Agouti</strong>, ni{' '}
+                <strong>K1 Studio</strong>, ni la suite <strong>Skouar</strong> ne collectent, ne
+                transmettent ou ne revendent vos données personnelles. Aucun compte utilisateur,
+                aucune publicité, aucun cookie publicitaire et aucun traceur analytique.
               </p>
             </section>
 
@@ -124,9 +124,31 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               </p>
             </section>
 
+            <section className="space-y-2" id="agouti-confidentialite">
+              <h2 className="text-lg font-extrabold text-[#111111]">
+                2. Application Agouti — Carnet de mes compagnons (Windows, Linux &amp; Android)
+              </h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  <strong>Stockage 100 % local :</strong> les fiches de vos animaux, pesées, suivis
+                  vétérinaires, photos, ordonnances et dépenses restent strictement enregistrés sur
+                  votre appareil.
+                </li>
+                <li>
+                  <strong>PDF &amp; QR codes générés sur l’appareil :</strong> vos dossiers
+                  vétérinaires, fiches de garde, kits d’urgence et avis de recherche sont créés
+                  directement sur votre appareil, sans jamais transiter par un serveur externe.
+                </li>
+                <li>
+                  <strong>Contrôle total :</strong> vous pouvez exporter une sauvegarde manuelle,
+                  partager un dossier individuel ou supprimer vos données librement à tout moment.
+                </li>
+              </ul>
+            </section>
+
             <section className="space-y-2" id="k1-confidentialite">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                2. Application K1 Studio : Le looper créatif (Windows, Linux &amp; Android)
+                3. Application K1 Studio : Le looper créatif (Windows, Linux &amp; Android)
               </h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
@@ -149,7 +171,7 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
 
             <section className="space-y-2" id="skouar-confidentialite">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                3. Application Skouar (Windows &amp; Android / Google Play)
+                4. Application Skouar (Windows &amp; Android / Google Play)
               </h2>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
@@ -172,7 +194,7 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
 
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                4. Dons libres &amp; liens externes
+                5. Dons libres &amp; liens externes
               </h2>
               <p>
                 Si vous choisissez librement de soutenir la créatrice via une plateforme de don
@@ -182,10 +204,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-extrabold text-[#111111]">5. Vos droits &amp; contact</h2>
+              <h2 className="text-lg font-extrabold text-[#111111]">6. Vos droits &amp; contact</h2>
               <p>
-                Pour toute question relative à la confidentialité (RGPD) ou aux applications K1
-                Studio et Skouar, contactez Kami Wald à l’adresse{' '}
+                Pour toute question relative à la confidentialité (RGPD) ou aux applications Agouti,
+                K1 Studio et Skouar, contactez Kami Wald à l’adresse{' '}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-bold text-[#111111] underline decoration-[#FF6B35] decoration-2 underline-offset-2"
@@ -225,10 +247,10 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">1. Accès gratuit</h2>
               <p>
-                Le site vitrine Kami Wald et les applications présentées (dont K1 Studio et la suite
-                Skouar) sont mis à disposition gratuitement, sans publicité et sans création de
-                compte. Les dons éventuels sont strictement volontaires et n’ouvrent droit à aucune
-                obligation commerciale ou prestation sur mesure.
+                Le site vitrine Kami Wald et les applications présentées (dont Agouti, K1 Studio et
+                la suite Skouar) sont mis à disposition gratuitement, sans publicité et sans création
+                de compte. Les dons éventuels sont strictement volontaires et n’ouvrent droit à
+                aucune obligation commerciale ou prestation sur mesure.
               </p>
             </section>
 
@@ -238,8 +260,8 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
               </h2>
               <p>
                 Les logiciels sont fournis « en l’état », avec le plus grand soin mais sans garantie
-                absolue d’absence d’anomalie. Pour les outils fonctionnant en local comme K1 Studio
-                (projets et fichiers <code>.kami</code>) ou Skouar, l’utilisateur reste seul
+                absolue d’absence d’anomalie. Pour les outils fonctionnant en local comme Agouti, K1
+                Studio (projets et fichiers <code>.kami</code>) ou Skouar, l’utilisateur reste seul
                 responsable de la sauvegarde régulière de ses données (export manuel avant
                 réinstallation, changement d’appareil ou nettoyage du système).
               </p>
@@ -247,35 +269,41 @@ export function LegalPages({ activePage, onNavigate }: LegalPagesProps) {
 
             <section className="rounded-2xl border-2 border-[#111111] bg-[#FFD43B] p-5 space-y-2">
               <h2 className="text-base font-extrabold text-[#111111]">
-                3. Précautions spécifiques à Skouar (Santé &amp; Coffre-fort)
+                3. Précautions d’usage (Santé animale, Santé personnelle &amp; Coffre-fort)
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#18181B]">
                 <li>
-                  <strong>Module Santé (Racine) :</strong> outil strictement personnel de prise de
-                  notes et de mémo. Il ne constitue ni un dispositif médical, ni un avis médical, ni
-                  un système de rappel ou d’alarme de prise de médicaments. En cas d’urgence,
+                  <strong>Agouti (suivi animalier) :</strong> carnet personnel d’organisation et de
+                  suivi. Il ne remplace jamais l’avis ni l’examen d’un vétérinaire. En cas d’urgence
+                  vétérinaire ou de suspicion d’intoxication, contactez immédiatement votre clinique
+                  vétérinaire ou un centre antipoison vétérinaire.
+                </li>
+                <li>
+                  <strong>Skouar — Module Santé (Racine) :</strong> outil strictement personnel de
+                  prise de notes et de mémo. Il ne constitue ni un dispositif médical, ni un avis
+                  médical, ni un système d’alarme de prise de médicaments. En cas d’urgence,
                   contactez immédiatement le 15, le 112 ou un professionnel de santé.
                 </li>
                 <li>
-                  <strong>Coffre-fort (Suricate) :</strong> conservez toujours une copie de secours
-                  en lieu sûr de vos identifiants critiques et de votre mot de passe maître, car
-                  aucun serveur distant ne peut les récupérer à votre place.
+                  <strong>Skouar — Coffre-fort (Suricate) :</strong> conservez toujours une copie de
+                  secours en lieu sûr de vos identifiants critiques et de votre mot de passe maître,
+                  car aucun serveur distant ne peut les récupérer à votre place.
                 </li>
               </ul>
             </section>
 
             <section className="space-y-2">
               <h2 className="text-lg font-extrabold text-[#111111]">
-                4. Propriété intellectuelle &amp; créations musicales
+                4. Propriété intellectuelle &amp; créations personnelles
               </h2>
               <p>
                 L’ensemble des créations, interfaces, textes, logos, illustrations, noms de projets
-                (Kami Wald, WaldyBox, K1 Studio, Skouar, Lugdunum — Les échos de Lyon, Arvor :
-                L’Archipel des Granits) et codes sources sont protégés par le droit d’auteur.{' '}
-                <strong>© Kami Wald — Tous droits réservés.</strong> Toute reproduction,
+                (Kami Wald, WaldyBox, Agouti, K1 Studio, Skouar, Lugdunum — Les échos de Lyon,
+                Arvor : L’Archipel des Granits) et codes sources sont protégés par le droit
+                d’auteur. <strong>© Kami Wald — Tous droits réservés.</strong> Toute reproduction,
                 redistribution commerciale ou réutilisation sans autorisation écrite préalable est
-                interdite. En revanche, les morceaux et enregistrements audio que vous composez dans
-                K1 Studio vous appartiennent entièrement.
+                interdite. En revanche, les documents, fiches PDF et morceaux que vous créez dans
+                Agouti ou K1 Studio vous appartiennent entièrement.
               </p>
             </section>
           </div>
