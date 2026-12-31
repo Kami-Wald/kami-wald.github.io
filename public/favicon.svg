@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FAF9F5"/>
+  <!-- Left tactile keycap: K (Lime) -->
+  <g transform="rotate(-7 22 31)">
+    <rect x="7" y="15" width="30" height="32" rx="7" fill="#111111"/>
+    <rect x="7" y="11" width="30" height="32" rx="7" fill="#D4F755" stroke="#111111" stroke-width="2.8"/>
+    <text x="22" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="20" fill="#111111">K</text>
+  </g>
+  <!-- Right tactile keycap: W (Lilac) -->
+  <g transform="rotate(7 42 35)">
+    <rect x="27" y="19" width="30" height="32" rx="7" fill="#111111"/>
+    <rect x="27" y="15" width="30" height="32" rx="7" fill="#C4B5FD" stroke="#111111" stroke-width="2.8"/>
+    <text x="42" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="18" fill="#111111">W</text>
+  </g>
+</svg>

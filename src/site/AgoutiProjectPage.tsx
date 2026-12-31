@@ -1,18 +1,20 @@
 import {
   ArrowLeft,
+  Bell,
   CalendarHeart,
   Download,
   Heart,
   Laptop,
+  Luggage,
   Monitor,
   PawPrint,
   ShieldAlert,
   Smartphone,
   Sparkles,
   Stethoscope,
-  Luggage,
   WifiOff,
 } from 'lucide-react';
+import { RelatedProjects } from './RelatedProjects';
 import type { SiteRoute } from './seo';
 
 interface AgoutiProjectPageProps {
@@ -20,12 +22,21 @@ interface AgoutiProjectPageProps {
   onJumpToSupport: () => void;
 }
 
-const AGOUTI_ARTWORK_SRC = `${import.meta.env.BASE_URL}assets/aistudio/agouti_app_84227822.jpg`;
+const AGOUTI_ARTWORK_SRC = `${import.meta.env.BASE_URL}assets/aistudio/agouti_app_84227822.webp`;
+
+const AGOUTI_ALERT_MAILTO =
+  'mailto:contact@kamiwald.fr?subject=' +
+  encodeURIComponent('Me prévenir de la sortie d’Agouti') +
+  '&body=' +
+  encodeURIComponent(
+    'Bonjour Kami Wald,\n\nJe souhaite recevoir un petit e-mail dès qu’Agouti sera téléchargeable.\n\nMerci !'
+  );
 
 const AGOUTI_FEATURES = [
   {
     icon: Stethoscope,
-    bg: 'bg-[#D4F755]',
+    surfaceClass: 'bg-[#D4F755] border-[#111111] text-[#111111]',
+    bodyClass: 'text-[#18181B]',
     iconColor: 'text-[#111111]',
     title: 'Suivi santé, poids & mode Consultation',
     description:
@@ -33,7 +44,8 @@ const AGOUTI_FEATURES = [
   },
   {
     icon: CalendarHeart,
-    bg: 'bg-white',
+    surfaceClass: 'bg-[var(--kw-surface)] border-[var(--kw-border)] text-[var(--kw-ink)]',
+    bodyClass: 'text-[var(--kw-body)]',
     iconColor: 'text-[#FF6B35]',
     title: 'Quotidien, alimentation & 11 espèces',
     description:
@@ -41,7 +53,8 @@ const AGOUTI_FEATURES = [
   },
   {
     icon: Luggage,
-    bg: 'bg-[#C4B5FD]',
+    surfaceClass: 'bg-[#C4B5FD] border-[#111111] text-[#111111]',
+    bodyClass: 'text-[#18181B]',
     iconColor: 'text-[#111111]',
     title: 'Fiches de garde, valise & budget mutuelle',
     description:
@@ -49,7 +62,8 @@ const AGOUTI_FEATURES = [
   },
   {
     icon: ShieldAlert,
-    bg: 'bg-[#FAF9F5]',
+    surfaceClass: 'bg-[var(--kw-surface-alt)] border-[var(--kw-border)] text-[var(--kw-ink)]',
+    bodyClass: 'text-[var(--kw-body)]',
     iconColor: 'text-[#FF6B35]',
     title: 'Urgence, secours & dossiers PDF prêts à imprimer',
     description:
@@ -68,7 +82,7 @@ export function AgoutiProjectPage({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-white text-sm font-bold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[var(--kw-border)] bg-[var(--kw-surface)] text-sm font-bold text-[var(--kw-ink)] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Retour à l’accueil</span>
@@ -77,7 +91,7 @@ export function AgoutiProjectPage({
         <button
           type="button"
           onClick={onJumpToSupport}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-[#FFD43B] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-[#FFD43B] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
         >
           <Heart className="w-4 h-4 text-[#FF6B35] fill-[#FF6B35]" aria-hidden="true" />
           <span>Don libre</span>
@@ -87,9 +101,9 @@ export function AgoutiProjectPage({
       {/* Main Agouti Hero Card */}
       <section
         aria-labelledby="agouti-page-title"
-        className="rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-10 shadow-[6px_6px_0_#111111] space-y-7"
+        className="rounded-3xl border-[3px] border-[var(--kw-border)] bg-[var(--kw-surface)] p-6 sm:p-10 shadow-[6px_6px_0_var(--kw-shadow)] space-y-7"
       >
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <span
             className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#FFD43B] px-3 py-1 text-xs font-extrabold text-[#111111]"
             style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
@@ -97,19 +111,9 @@ export function AgoutiProjectPage({
             <PawPrint className="w-3.5 h-3.5" aria-hidden="true" />
             <span>EN FINALISATION</span>
           </span>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#D4F755] px-3 py-1 text-xs font-extrabold text-[#111111]"
-            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-          >
-            <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>100 % HORS LIGNE</span>
-          </span>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#FAF9F5] px-3 py-1 text-xs font-bold text-[#111111]"
-            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-          >
-            <span>GRATUIT · SANS PUB · SANS COMPTE · SANS TRACEUR</span>
-          </span>
+          <p className="text-xs sm:text-sm font-bold text-[var(--kw-muted)]">
+            100 % hors ligne · Gratuit, sans pub, sans compte, sans traceur
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -117,39 +121,41 @@ export function AgoutiProjectPage({
           <div className="lg:col-span-6 space-y-4">
             <h1
               id="agouti-page-title"
-              className="text-3xl sm:text-5xl font-black tracking-tight text-[#111111] leading-[1.06]"
+              className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--kw-ink)] leading-[1.06]"
               style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
             >
               Agouti : <span className="text-[#FF6B35]">Carnet de mes compagnons</span>
             </h1>
 
-            <p className="text-base sm:text-lg font-semibold text-[#18181B] leading-relaxed">
+            <p className="text-base sm:text-lg font-semibold text-[var(--kw-ink)] leading-relaxed">
               Une application 100 % gratuite et hors ligne pour le suivi quotidien, médical et
               d’urgence de tous vos animaux — chiens, chats et NAC (lapins, rongeurs, oiseaux,
               tortues, reptiles, chevaux…).
             </p>
 
-            <ul className="space-y-2.5 text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            <ul className="space-y-2.5 text-sm sm:text-base text-[var(--kw-body)] leading-relaxed">
               <li className="flex items-start gap-2.5">
                 <PawPrint className="w-4 h-4 text-[#FF6B35] shrink-0 mt-1" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#111111]">Inclusif par nature :</strong> 11 espèces
+                  <strong className="text-[var(--kw-ink)]">Inclusif par nature :</strong> 11 espèces
                   prises en charge avec des unités, alertes de poids et paramètres vraiment adaptés
                   à chaque compagnon.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <WifiOff className="w-4 h-4 text-[#111111] shrink-0 mt-1" aria-hidden="true" />
+                <WifiOff className="w-4 h-4 text-[var(--kw-ink)] shrink-0 mt-1" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#111111]">100 % hors ligne &amp; privé :</strong> aucune
-                  inscription ni serveur distant ; vos données, photos et ordonnances restent chez
-                  vous, utilisables même sans réseau chez le vétérinaire.
+                  <strong className="text-[var(--kw-ink)]">100 % hors ligne &amp; privé :</strong>{' '}
+                  aucune inscription ni serveur distant ; vos données, photos et ordonnances restent
+                  chez vous, utilisables même sans réseau chez le vétérinaire.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Sparkles className="w-4 h-4 text-[#FF6B35] shrink-0 mt-1" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#111111]">Apaisant et pensé pour la vraie vie :</strong>{' '}
+                  <strong className="text-[var(--kw-ink)]">
+                    Apaisant et pensé pour la vraie vie :
+                  </strong>{' '}
                   mode sombre, option texte agrandi, recherche rapide, sauvegardes faciles et fiches
                   PDF prêtes à imprimer.
                 </span>
@@ -159,7 +165,7 @@ export function AgoutiProjectPage({
 
           {/* App Preview & Non-clickable Download Buttons (Windows, Linux, Android) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-2xl border-[3px] border-[#111111] overflow-hidden shadow-[5px_5px_0_#111111] aspect-[16/9] bg-[#F7F3EA]">
+            <div className="rounded-2xl border-[3px] border-[var(--kw-border)] overflow-hidden shadow-[5px_5px_0_var(--kw-shadow)] aspect-[16/9] bg-[#F7F3EA]">
               <img
                 src={AGOUTI_ARTWORK_SRC}
                 alt="Aperçu de l’application Agouti montrant les fiches de Mochi le lapin bélier, Luna le chat et Pistache la tortue d’Hermann, la courbe de poids et les rappels vétérinaires"
@@ -169,9 +175,9 @@ export function AgoutiProjectPage({
             </div>
 
             {/* Download Panel (Non-clickable buttons for Windows, Linux, Android) */}
-            <div className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FAF9F5] p-5 shadow-[4px_4px_0_#111111] space-y-3.5">
+            <div className="rounded-2xl border-[2.5px] border-[var(--kw-border)] bg-[var(--kw-surface-alt)] p-5 shadow-[4px_4px_0_var(--kw-shadow)] space-y-3.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#111111]">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--kw-ink)]">
                   <Download className="w-4 h-4 text-[#FF6B35]" aria-hidden="true" />
                   <span>Télécharger Agouti</span>
                 </div>
@@ -188,16 +194,16 @@ export function AgoutiProjectPage({
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[#111111]/45 bg-white/80 px-3.5 py-3 text-left text-[#52525B] cursor-not-allowed opacity-80"
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[var(--kw-border)]/55 bg-[var(--kw-surface)] px-3.5 py-3 text-left text-[var(--kw-muted)] cursor-not-allowed opacity-80"
                 >
-                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[#111111]">
-                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#D4F755]/75 inline-flex items-center justify-center shrink-0">
+                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[var(--kw-ink)]">
+                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#D4F755]/85 inline-flex items-center justify-center shrink-0">
                       <Monitor className="w-4 h-4 text-[#111111]" aria-hidden="true" />
                     </span>
                     <span>Windows</span>
                   </span>
                   <span
-                    className="text-[10.5px] font-bold text-[#52525B]"
+                    className="text-[10.5px] font-bold text-[var(--kw-muted)]"
                     style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                   >
                     Bientôt
@@ -208,16 +214,16 @@ export function AgoutiProjectPage({
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[#111111]/45 bg-white/80 px-3.5 py-3 text-left text-[#52525B] cursor-not-allowed opacity-80"
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[var(--kw-border)]/55 bg-[var(--kw-surface)] px-3.5 py-3 text-left text-[var(--kw-muted)] cursor-not-allowed opacity-80"
                 >
-                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[#111111]">
-                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#FFD43B]/80 inline-flex items-center justify-center shrink-0">
+                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[var(--kw-ink)]">
+                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#FFD43B]/85 inline-flex items-center justify-center shrink-0">
                       <Laptop className="w-4 h-4 text-[#111111]" aria-hidden="true" />
                     </span>
                     <span>Linux</span>
                   </span>
                   <span
-                    className="text-[10.5px] font-bold text-[#52525B]"
+                    className="text-[10.5px] font-bold text-[var(--kw-muted)]"
                     style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                   >
                     Bientôt
@@ -228,16 +234,16 @@ export function AgoutiProjectPage({
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[#111111]/45 bg-white/80 px-3.5 py-3 text-left text-[#52525B] cursor-not-allowed opacity-80"
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-2 rounded-xl border-2 border-[var(--kw-border)]/55 bg-[var(--kw-surface)] px-3.5 py-3 text-left text-[var(--kw-muted)] cursor-not-allowed opacity-80"
                 >
-                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[#111111]">
-                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#C4B5FD]/80 inline-flex items-center justify-center shrink-0">
+                  <span className="inline-flex items-center gap-2 font-extrabold text-sm text-[var(--kw-ink)]">
+                    <span className="w-8 h-8 rounded-lg border-2 border-[#111111]/60 bg-[#C4B5FD]/85 inline-flex items-center justify-center shrink-0">
                       <Smartphone className="w-4 h-4 text-[#111111]" aria-hidden="true" />
                     </span>
                     <span>Android</span>
                   </span>
                   <span
-                    className="text-[10.5px] font-bold text-[#52525B]"
+                    className="text-[10.5px] font-bold text-[var(--kw-muted)]"
                     style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                   >
                     Bientôt
@@ -245,10 +251,18 @@ export function AgoutiProjectPage({
                 </button>
               </div>
 
-              <p className="text-xs text-[#3F3F46] leading-relaxed">
-                Agouti sera disponible gratuitement sur ordinateur (Windows et Linux) ainsi que sur
-                mobile et tablette Android dès sa sortie officielle.
-              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p className="text-xs text-[var(--kw-body)] leading-relaxed">
+                  Disponible gratuitement sur Windows, Linux et Android dès la sortie officielle.
+                </p>
+                <a
+                  href={AGOUTI_ALERT_MAILTO}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border-2 border-[#111111] bg-[#D4F755] text-xs font-extrabold text-[#111111] shadow-[2px_2px_0_var(--kw-shadow)] hover:-translate-y-0.5 transition-transform shrink-0"
+                >
+                  <Bell className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Être prévenu à la sortie</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -258,7 +272,7 @@ export function AgoutiProjectPage({
       <section aria-labelledby="agouti-features-title" className="space-y-4">
         <h2
           id="agouti-features-title"
-          className="text-2xl sm:text-3xl font-black text-[#111111]"
+          className="text-2xl sm:text-3xl font-black text-[var(--kw-ink)]"
           style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
         >
           Tout pour veiller sur vos compagnons
@@ -270,13 +284,13 @@ export function AgoutiProjectPage({
             return (
               <article
                 key={feature.title}
-                className={`rounded-2xl border-[2.5px] border-[#111111] ${feature.bg} p-5 sm:p-6 shadow-[4px_4px_0_#111111] space-y-2`}
+                className={`rounded-2xl border-[2.5px] ${feature.surfaceClass} p-5 sm:p-6 shadow-[4px_4px_0_var(--kw-shadow)] space-y-2`}
               >
                 <Icon className={`w-6 h-6 ${feature.iconColor}`} aria-hidden="true" />
-                <h3 className="text-base sm:text-lg font-extrabold text-[#111111]">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-[#18181B] leading-relaxed">{feature.description}</p>
+                <h3 className="text-base sm:text-lg font-extrabold">{feature.title}</h3>
+                <p className={`text-sm ${feature.bodyClass} leading-relaxed`}>
+                  {feature.description}
+                </p>
               </article>
             );
           })}
@@ -286,13 +300,13 @@ export function AgoutiProjectPage({
       {/* Dedicated Privacy & CGU Legal Strip */}
       <section
         aria-labelledby="agouti-legal-title"
-        className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FAF9F5] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[4px_4px_0_#111111]"
+        className="rounded-2xl border-[2.5px] border-[var(--kw-border)] bg-[var(--kw-surface-alt)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[4px_4px_0_var(--kw-shadow)]"
       >
         <div className="space-y-1">
-          <h2 id="agouti-legal-title" className="text-base font-extrabold text-[#111111]">
+          <h2 id="agouti-legal-title" className="text-base font-extrabold text-[var(--kw-ink)]">
             Transparence &amp; politique de confidentialité d’Agouti
           </h2>
-          <p className="text-sm text-[#3F3F46]">
+          <p className="text-sm text-[var(--kw-body)]">
             Consultez la politique zéro collecte (toutes les fiches, photos et PDF restent 100 % sur
             votre appareil) ainsi que les conditions générales d’utilisation.
           </p>
@@ -301,14 +315,14 @@ export function AgoutiProjectPage({
           <button
             type="button"
             onClick={() => onNavigate('confidentialite')}
-            className="min-h-[44px] px-4 py-2 rounded-xl border-2 border-[#111111] bg-white text-xs font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 transition-transform cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-xl border-2 border-[var(--kw-border)] bg-[var(--kw-surface)] text-xs font-extrabold text-[var(--kw-ink)] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 transition-transform cursor-pointer"
           >
             Politique de confidentialité
           </button>
           <button
             type="button"
             onClick={() => onNavigate('cgu')}
-            className="min-h-[44px] px-4 py-2 rounded-xl border-2 border-[#111111] bg-white text-xs font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 transition-transform cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-xl border-2 border-[var(--kw-border)] bg-[var(--kw-surface)] text-xs font-extrabold text-[var(--kw-ink)] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 transition-transform cursor-pointer"
           >
             CGU
           </button>
@@ -316,10 +330,10 @@ export function AgoutiProjectPage({
       </section>
 
       {/* Support CTA */}
-      <section className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FFD43B] p-6 shadow-[4px_4px_0_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FFD43B] p-6 shadow-[4px_4px_0_var(--kw-shadow)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-lg font-extrabold text-[#111111]">
-            Envie de suivre la sortie d’Agouti ?
+            Envie de soutenir la sortie d’Agouti ?
           </h2>
           <p className="text-sm text-[#18181B]">
             L’application est en cours de finalisation et sera 100 % gratuite, sans pub et sans
@@ -335,6 +349,9 @@ export function AgoutiProjectPage({
           <span>Soutenir la créatrice</span>
         </button>
       </section>
+
+      {/* Cross-navigation to other projects */}
+      <RelatedProjects currentRoute="agouti" onNavigate={onNavigate} />
     </div>
   );
 }

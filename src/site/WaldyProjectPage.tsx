@@ -9,6 +9,7 @@ import {
   Sparkles,
   WifiOff,
 } from 'lucide-react';
+import { RelatedProjects } from './RelatedProjects';
 import type { SiteRoute } from './seo';
 
 interface WaldyProjectPageProps {
@@ -162,7 +163,7 @@ export function WaldyProjectPage({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-white text-sm font-bold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[var(--kw-border)] bg-[var(--kw-surface)] text-sm font-bold text-[var(--kw-ink)] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Retour à l’accueil</span>
@@ -171,7 +172,7 @@ export function WaldyProjectPage({
         <button
           type="button"
           onClick={onJumpToSupport}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-[#FFD43B] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border-[2.5px] border-[#111111] bg-[#FFD43B] text-sm font-extrabold text-[#111111] shadow-[3px_3px_0_var(--kw-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
         >
           <Heart className="w-4 h-4 text-[#FF6B35] fill-[#FF6B35]" aria-hidden="true" />
           <span>Don libre</span>
@@ -181,9 +182,9 @@ export function WaldyProjectPage({
       {/* Main WaldyBox Hero Card */}
       <section
         aria-labelledby="waldy-page-title"
-        className="rounded-3xl border-[3px] border-[#111111] bg-white p-6 sm:p-10 shadow-[6px_6px_0_#111111] space-y-7"
+        className="rounded-3xl border-[3px] border-[var(--kw-border)] bg-[var(--kw-surface)] p-6 sm:p-10 shadow-[6px_6px_0_var(--kw-shadow)] space-y-7"
       >
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <span
             className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#D4F755] px-3 py-1 text-xs font-extrabold text-[#111111]"
             style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
@@ -191,12 +192,9 @@ export function WaldyProjectPage({
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>EN LIGNE · 100 % TERMINÉ</span>
           </span>
-          <span
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#111111] bg-[#FAF9F5] px-3 py-1 text-xs font-bold text-[#111111]"
-            style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-          >
-            <span>GRATUIT · SANS PUB · SANS COMPTE · SANS TRACEUR</span>
-          </span>
+          <p className="text-xs sm:text-sm font-bold text-[var(--kw-muted)]">
+            Site web · Gratuit, sans pub, sans compte, sans traceur
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -206,13 +204,13 @@ export function WaldyProjectPage({
               <div>
                 <h1
                   id="waldy-page-title"
-                  className="text-4xl sm:text-5xl font-black tracking-tight text-[#111111] leading-[1.04]"
+                  className="text-4xl sm:text-5xl font-black tracking-tight text-[var(--kw-ink)] leading-[1.04]"
                   style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
                 >
                   WaldyBox<span className="text-[#FF6B35]">.</span>
                 </h1>
                 <p
-                  className="text-sm sm:text-base font-bold text-[#52525B]"
+                  className="text-sm sm:text-base font-bold text-[var(--kw-muted)]"
                   style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
                 >
                   waldybox.fr
@@ -220,12 +218,12 @@ export function WaldyProjectPage({
               </div>
             </div>
 
-            <p className="text-base sm:text-lg font-semibold text-[#18181B] leading-relaxed">
+            <p className="text-base sm:text-lg font-semibold text-[var(--kw-ink)] leading-relaxed">
               Des outils gratuits, des trouvailles originales et des jeux ! Une sélection
               indépendante en français imaginée et rassemblée par Kami Wald.
             </p>
 
-            <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--kw-body)] leading-relaxed">
               WaldyBox est un répertoire clair et sans bruit pour découvrir des logiciels,
               applications et pépites du web vraiment utiles — sans liens sponsorisés, sans
               publicité, avec une recherche instantanée, un filtre « Hors connexion » et un bouton
@@ -238,7 +236,7 @@ export function WaldyProjectPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ouvrir WaldyBox sur waldybox.fr (s’ouvre dans un nouvel onglet)"
-                className="inline-flex items-center gap-2 min-h-[50px] px-6 py-3 rounded-xl border-[2.5px] border-[#111111] bg-[#FF6B35] text-sm sm:text-base font-extrabold text-[#111111] shadow-[4px_4px_0_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform"
+                className="inline-flex items-center gap-2 min-h-[50px] px-6 py-3 rounded-xl border-[2.5px] border-[#111111] bg-[#FF6B35] text-sm sm:text-base font-extrabold text-[#111111] shadow-[4px_4px_0_var(--kw-shadow)] hover:-translate-y-0.5 active:translate-y-0 transition-transform"
               >
                 <span>Visiter waldybox.fr</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -249,7 +247,7 @@ export function WaldyProjectPage({
           {/* Authentic Stylized WaldyBox Preview Window with the Real Fox Mascot */}
           <div className="lg:col-span-6">
             <div
-              className="rounded-2xl border-[3px] border-[#111111] p-5 sm:p-6 shadow-[5px_5px_0_#111111] space-y-4"
+              className="rounded-2xl border-[3px] border-[#111111] p-5 sm:p-6 shadow-[5px_5px_0_var(--kw-shadow)] space-y-4"
               style={{
                 background: 'linear-gradient(125deg, #EEF2DF 0%, #E1EEE6 100%)',
               }}
@@ -313,14 +311,14 @@ export function WaldyProjectPage({
       <section aria-labelledby="waldy-pillars-title" className="space-y-4">
         <h2
           id="waldy-pillars-title"
-          className="text-2xl sm:text-3xl font-black text-[#111111]"
+          className="text-2xl sm:text-3xl font-black text-[var(--kw-ink)]"
           style={{ fontFamily: "'Fredoka', system-ui, sans-serif" }}
         >
           Pourquoi visiter WaldyBox ?
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <article className="rounded-2xl border-[2.5px] border-[#111111] bg-[#D4F755] p-5 shadow-[4px_4px_0_#111111] space-y-2">
+          <article className="rounded-2xl border-[2.5px] border-[#111111] bg-[#D4F755] p-5 shadow-[4px_4px_0_var(--kw-shadow)] space-y-2">
             <Sparkles className="w-6 h-6 text-[#111111]" aria-hidden="true" />
             <h3 className="text-base font-extrabold text-[#111111]">
               Sélection indépendante en français
@@ -331,18 +329,18 @@ export function WaldyProjectPage({
             </p>
           </article>
 
-          <article className="rounded-2xl border-[2.5px] border-[#111111] bg-white p-5 shadow-[4px_4px_0_#111111] space-y-2">
+          <article className="rounded-2xl border-[2.5px] border-[var(--kw-border)] bg-[var(--kw-surface)] p-5 shadow-[4px_4px_0_var(--kw-shadow)] space-y-2">
             <Shuffle className="w-6 h-6 text-[#FF6B35]" aria-hidden="true" />
-            <h3 className="text-base font-extrabold text-[#111111]">
+            <h3 className="text-base font-extrabold text-[var(--kw-ink)]">
               Recherche rapide &amp; mode « Surprends-moi »
             </h3>
-            <p className="text-sm text-[#27272A] leading-relaxed">
+            <p className="text-sm text-[var(--kw-body)] leading-relaxed">
               Filtrez en un clic selon vos besoins (y compris les outils utilisables hors
               connexion) ou laissez le hasard vous faire découvrir une pépite.
             </p>
           </article>
 
-          <article className="rounded-2xl border-[2.5px] border-[#111111] bg-[#C4B5FD] p-5 shadow-[4px_4px_0_#111111] space-y-2">
+          <article className="rounded-2xl border-[2.5px] border-[#111111] bg-[#C4B5FD] p-5 shadow-[4px_4px_0_var(--kw-shadow)] space-y-2">
             <WifiOff className="w-6 h-6 text-[#111111]" aria-hidden="true" />
             <h3 className="text-base font-extrabold text-[#111111]">
               Ultra-léger, mode nuit &amp; zéro traceur
@@ -356,7 +354,7 @@ export function WaldyProjectPage({
       </section>
 
       {/* Support CTA */}
-      <section className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FFD43B] p-6 shadow-[4px_4px_0_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-2xl border-[2.5px] border-[#111111] bg-[#FFD43B] p-6 shadow-[4px_4px_0_var(--kw-shadow)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-lg font-extrabold text-[#111111]">
             WaldyBox vous a fait découvrir une pépite ?
@@ -375,6 +373,9 @@ export function WaldyProjectPage({
           <span>Soutenir la créatrice</span>
         </button>
       </section>
+
+      {/* Cross-navigation to other projects */}
+      <RelatedProjects currentRoute="waldy" onNavigate={onNavigate} />
     </div>
   );
 }

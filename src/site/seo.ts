@@ -3,6 +3,7 @@
 export type SiteRoute =
   | 'home'
   | 'waldy'
+  | 'vol-vers-pluton'
   | 'agouti'
   | 'k1-studio'
   | 'skouar'
@@ -22,13 +23,19 @@ const SEO_MAP: Record<SiteRoute, SeoMeta> = {
   home: {
     title: 'Kami Wald — Applis indépendantes, gratuites et sans pub',
     description:
-      'Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Agouti (carnet animaux), K1 Studio (looper musical), Lugdunum et Arvor : L’Archipel des Granits. 100 % gratuit, sans pub et sans traceur.',
+      'Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Le Vol vers Pluton (jeu jouable en ligne), Agouti, K1 Studio, Lugdunum et Arvor. 100 % gratuit, sans pub et sans traceur.',
   },
   waldy: {
     title: 'WaldyBox (waldybox.fr) par Kami Wald — Outils gratuits, trouvailles et jeux',
     description:
       'Des outils gratuits, des trouvailles originales et des jeux ! Découvrez WaldyBox (waldybox.fr), le répertoire indépendant en français créé par Kami Wald, 100 % gratuit et sans pub.',
     canonicalHash: '#waldybox',
+  },
+  'vol-vers-pluton': {
+    title: 'Le Vol vers Pluton — Jeu d’arcade poétique 16-bit par Kami Wald',
+    description:
+      'Un jeu d’arcade poétique d’esquive et de collecte en pixel-art 16-bit, gratuit, sans pub et accessible, jouable directement dans le navigateur sur ordinateur, tablette et mobile.',
+    canonicalHash: '#vol-vers-pluton',
   },
   agouti: {
     title: 'Agouti — Carnet de mes compagnons par Kami Wald (100 % hors ligne)',
@@ -97,6 +104,7 @@ export function applySiteSeo(route: SiteRoute) {
   const baseUrl = window.location.origin + window.location.pathname;
   const canonicalUrl = meta.canonicalHash ? `${baseUrl}${meta.canonicalHash}` : baseUrl;
 
+  const ogImageUrl = 'https://kami-wald.github.io/og-kamiwald.png';
   upsertMeta('name', 'description', meta.description);
   upsertMeta('property', 'og:type', 'website');
   upsertMeta('property', 'og:site_name', 'Kami Wald');
@@ -104,9 +112,13 @@ export function applySiteSeo(route: SiteRoute) {
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
   upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('property', 'og:image', ogImageUrl);
+  upsertMeta('property', 'og:image:width', '1200');
+  upsertMeta('property', 'og:image:height', '630');
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
+  upsertMeta('name', 'twitter:image', ogImageUrl);
 
   let canonical = document.head.querySelector('link[rel="canonical"]');
   if (!canonical) {
@@ -228,6 +240,24 @@ export function applySiteSeo(route: SiteRoute) {
         inLanguage: 'fr-FR',
         description:
           'Un jeu d’exploration 3D en monde ouvert, sans combat, dans une Bretagne insulaire douce et lumineuse des années 80–90.',
+        author: {
+          '@type': 'Person',
+          name: 'Kami Wald',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
+        },
+      },
+      {
+        '@type': 'VideoGame',
+        name: 'Le Vol vers Pluton',
+        genre: ['Arcade', 'Poétique', 'Pixel-art'],
+        gamePlatform: 'Web (ordinateur, tablette et mobile)',
+        inLanguage: 'fr-FR',
+        description:
+          'Un jeu d’arcade poétique d’esquive et de collecte en pixel-art 16-bit autour des symboles geek et de la neuroatypie, 100 % gratuit, sans pub et sans compte.',
         author: {
           '@type': 'Person',
           name: 'Kami Wald',

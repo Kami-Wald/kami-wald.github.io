@@ -1,14 +1,56 @@
 @import "tailwindcss";
 
+:root {
+  --kw-bg: #FAF9F5;
+  --kw-dot: #D9D4C5;
+  --kw-header-bg: rgba(250, 249, 245, 0.94);
+  --kw-surface: #FFFFFF;
+  --kw-surface-alt: #FAF9F5;
+  --kw-ink: #111111;
+  --kw-body: #27272A;
+  --kw-muted: #52525B;
+  --kw-border: #111111;
+  --kw-divider: #E4E4E7;
+  --kw-shadow: #111111;
+  --kw-accent-text: #D94E1F;
+}
+
+html.dark {
+  --kw-bg: #131318;
+  --kw-dot: #2A2A36;
+  --kw-header-bg: rgba(19, 19, 24, 0.94);
+  --kw-surface: #1D1D26;
+  --kw-surface-alt: #262632;
+  --kw-ink: #F5F4EE;
+  --kw-body: #D6D5CE;
+  --kw-muted: #A6A5B2;
+  --kw-border: #4A4A5C;
+  --kw-divider: #323240;
+  --kw-shadow: #060608;
+  --kw-accent-text: #FF8A5B;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #FAF9F5;
-    color: #111111;
+    background-color: var(--kw-bg);
+    color: var(--kw-ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .kw-canvas-bg {
+    background-color: var(--kw-bg);
+    background-image: radial-gradient(var(--kw-dot) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
   }
 
   .font-mono-tabular {

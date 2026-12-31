@@ -4,15 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kami Wald — Applis indépendantes gratuites et sans pub</title>
-    <meta name="description" content="Créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Agouti (carnet animaux), K1 Studio (looper musical), Lugdunum et Arvor : L’Archipel des Granits. 100 % gratuit, sans pub et sans traceur." />
+    <meta name="description" content="Créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Le Vol vers Pluton (jeu jouable en ligne), Agouti, K1 Studio, Lugdunum et Arvor. 100 % gratuit, sans pub et sans traceur." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kami Wald" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content="Kami Wald — Applis indépendantes gratuites et sans pub" />
-    <meta property="og:description" content="WaldyBox (waldybox.fr), Agouti, K1 Studio, Lugdunum et Arvor — des créations 100 % gratuites, sans pub et sans traceur par Kami Wald." />
+    <meta property="og:description" content="WaldyBox (waldybox.fr), Le Vol vers Pluton, Agouti, K1 Studio, Lugdunum et Arvor — des créations 100 % gratuites, sans pub et sans traceur par Kami Wald." />
+    <meta property="og:image" content="https://kami-wald.github.io/og-kamiwald.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kami Wald — Atelier indépendant : des applis sympas, gratuites et sans prise de tête" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kami Wald — Applis indépendantes gratuites et sans pub" />
-    <meta name="twitter:description" content="WaldyBox (waldybox.fr), Agouti, K1 Studio, Lugdunum et Arvor : créations 100 % gratuites, sans pub et sans traceur par Kami Wald." />
+    <meta name="twitter:description" content="WaldyBox (waldybox.fr), Le Vol vers Pluton, Agouti, K1 Studio, Lugdunum et Arvor : créations 100 % gratuites, sans pub et sans traceur par Kami Wald." />
+    <meta name="twitter:image" content="https://kami-wald.github.io/og-kamiwald.png" />
     <meta name="theme-color" content="#FAF9F5" />
     <script type="application/ld+json">
       {
@@ -20,7 +26,7 @@
         "@type": "WebSite",
         "name": "Kami Wald — Créations indépendantes",
         "inLanguage": "fr-FR",
-        "description": "Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Agouti (carnet animaux), K1 Studio (looper musical), Lugdunum — Les échos de Lyon et Arvor : L’Archipel des Granits.",
+        "description": "Découvrez les créations indépendantes de Kami Wald : WaldyBox (waldybox.fr), Le Vol vers Pluton (jeu jouable en ligne), Agouti, K1 Studio, Lugdunum — Les échos de Lyon et Arvor : L’Archipel des Granits.",
         "author": {
           "@type": "Person",
           "name": "Kami Wald",
@@ -32,8 +38,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kamiwald-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAF9F5] text-[#111111] antialiased">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
